@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Friends, 1 Day 🫶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="topnav">
+  <div class="nav-inner">
+    <button class="brand" data-page="home">
+      <span class="brand-dot">🫶</span>
+      <span class="brand-text">7&nbsp;Friends</span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="vote">Vote 🗳️</button>
+      <button class="nav-btn" data-page="why">Why Trip? 💌</button>
+      <button class="nav-btn" data-page="budget">Budget 💸</button>
+      <button class="nav-btn" data-page="final">Final Plan 🚀</button>
+      <button class="nav-btn" data-page="memories">Memories 📸</button>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-btn" data-page="home">🏠 Home</button>
+  <button class="mobile-menu-btn" data-page="vote">🗳️ Vote</button>
+  <button class="mobile-menu-btn" data-page="why">💌 Why Trip?</button>
+  <button class="mobile-menu-btn" data-page="budget">💸 Budget</button>
+  <button class="mobile-menu-btn" data-page="final">🚀 Final Plan</button>
+  <button class="mobile-menu-btn" data-page="memories">📸 Memories</button>
+</div>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-confetti" aria-hidden="true">
+        <span>🎈</span><span>✨</span><span>🎉</span><span>🌈</span><span>🧡</span><span>☀️</span>
+      </div>
+      <p class="hero-eyebrow">the unofficial, extremely official, group hangout HQ</p>
+      <h1 class="hero-title">NARIKOOTAM.<br>atti! 🫶</h1>
+      <p class="hero-sub" id="homeMessage">We keep saying "let's plan a trip" in the group chat... so here it is — an actual place to plan it. Vote, drop your reasons, split the budget, and let's just <em>go</em> already.</p>
+      <button class="btn btn-big" data-page="vote">Plan Our Trip →</button>
+      <div class="bead-row" id="beadRowHero"></div>
+    </div>
+
+    <h3 class="squad-heading">The Squad 👇</h3>
+    <div class="friend-chip-row" id="friendChipRow"></div>
+
+    <div class="home-stats">
+      <div class="mini-card">
+        <div class="mini-card-num" id="homeVoteCount">0/7</div>
+        <div class="mini-card-label">have voted</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-num" id="homeReasonCount">0/7</div>
+        <div class="mini-card-label">shared why</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-num" id="homeCountdown">—</div>
+        <div class="mini-card-label">days to go</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOTE ===================== -->
+  <section class="page" id="page-vote">
+    <div class="page-head">
+      <h1>Where are we going?! 🗳️</h1>
+      <p class="page-sub">Everyone picks ONE. Locks in once you submit — but you can always hit edit if you change your mind (we know how it is).</p>
+    </div>
+
+    <div class="bead-row" id="beadRowVote"></div>
+
+    <div id="voteCards" class="vote-cards"></div>
+
+    <h3 class="section-title">Live results 📊</h3>
+    <div class="card results-card">
+      <div id="resultsBars" class="results-bars"></div>
+      <p class="results-empty" id="resultsEmpty">No votes yet — be the first to pick! 👀</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHY THIS TRIP ===================== -->
+  <section class="page" id="page-why">
+    <div class="page-head">
+      <h1>Why This Trip? 💌</h1>
+      <p class="page-sub">Get a little sappy. We won't judge (much).</p>
+    </div>
+
+    <div class="bead-row" id="beadRowWhy"></div>
+
+    <div id="whyCards" class="why-grid"></div>
+  </section>
+
+  <!-- ===================== BUDGET ===================== -->
+  <section class="page" id="page-budget">
+    <div class="page-head">
+      <h1>Budget Time 💸</h1>
+      <p class="page-sub">Nobody likes surprise bills. Let's split it fair and square.</p>
+    </div>
+
+    <div class="card form-card">
+      <h3>Estimated costs (for the whole group, in ₹)</h3>
+      <div class="budget-form">
+        <label>🍔 Food
+          <input type="number" min="0" id="bFood" placeholder="0">
+        </label>
+        <label>🚗 Travel / transport
+          <input type="number" min="0" id="bTravel" placeholder="0">
+        </label>
+        <label>🎟️ Entry tickets
+          <input type="number" min="0" id="bTickets" placeholder="0">
+        </label>
+        <label>🎯 Activities
+          <input type="number" min="0" id="bActivities" placeholder="0">
+        </label>
+        <label>✨ Other
+          <input type="number" min="0" id="bOther" placeholder="0">
+        </label>
+      </div>
+    </div>
+
+    <div class="budget-result-grid">
+      <div class="card budget-total-card">
+        <div class="budget-total-label">Total trip cost</div>
+        <div class="budget-total-num" id="budgetTotal">₹0</div>
+        <div class="budget-total-sub">split between all 7 of us</div>
+        <div class="per-person-badge">
+          <span class="per-person-num" id="budgetPerPerson">₹0</span>
+          <span>per person</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Where it's going</h3>
+        <div id="budgetBreakdown" class="breakdown-list"></div>
+        <p class="results-empty" id="budgetEmpty">Add some numbers above to see the breakdown 👆</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL PLAN ===================== -->
+  <section class="page" id="page-final">
+    <div class="page-head">
+      <h1>Our One-Day Adventure 🚀</h1>
+      <p class="page-sub">Lock in the details once voting + budgeting are done!</p>
+    </div>
+
+    <div class="card form-card">
+      <h3>Fill in the final details</h3>
+      <div class="final-form">
+        <label>🗓️ Trip date
+          <input type="date" id="fDate">
+        </label>
+        <label>📍 Destination
+          <div class="input-with-btn">
+            <input type="text" id="fDestination" placeholder="e.g. Beach 🏖️">
+            <button class="btn-tiny" id="useWinningVoteBtn" type="button">use winning vote</button>
+          </div>
+        </label>
+        <label>⏰ Start time
+          <input type="time" id="fStart">
+        </label>
+        <label>⏰ Return time
+          <input type="time" id="fReturn">
+        </label>
+        <label class="span-2">🍔 Food plan
+          <input type="text" id="fFood" placeholder="e.g. Breakfast at Charu's place, lunch at the beach shack">
+        </label>
+        <label class="span-2">🚗 Travel plan
+          <input type="text" id="fTravel" placeholder="e.g. Carpool in Raju's car + one Ola">
+        </label>
+        <label class="span-2">🎯 Activities
+          <input type="text" id="fActivities" placeholder="e.g. Volleyball, sunset photos, chai on the rocks">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saveFinalPlanBtn">Save the plan ✅</button>
+      </div>
+    </div>
+
+    <div id="finalSummary"></div>
+  </section>
+
+  <!-- ===================== MEMORIES ===================== -->
+  <section class="page" id="page-memories">
+    <div class="page-head">
+      <h1>Memories 📸</h1>
+      <p class="page-sub">Save this for after the trip — drop your favourite pics here!</p>
+    </div>
+
+    <div class="card upload-card">
+      <label class="upload-drop" for="memoryUpload">
+        <span class="upload-ic">📷</span>
+        <span>Tap to add photos</span>
+        <input type="file" id="memoryUpload" accept="image/*" multiple hidden>
+      </label>
+      <p class="upload-hint">Photos are saved right in this browser — nothing gets uploaded anywhere else.</p>
+    </div>
+
+    <div id="memoriesGrid" class="memories-grid"></div>
+    <div class="empty-state" id="memoriesEmpty">
+      <div class="empty-ic">🖼️</div>
+      <p>No memories yet — go make some, then come back and post them here!</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>made with 🧡 by the 7 of us — <button class="link-btn" id="resetAllBtn">reset everything</button></p>
+</footer>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
